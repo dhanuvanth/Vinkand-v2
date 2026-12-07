@@ -113,12 +113,30 @@ async function updateModel(view) {
   });
   view.ownsGeometry = !source;
   view.model.clear();
-  const object = source?.clone() || new THREE.Mesh(new THREE.IcosahedronGeometry(.3, 1), new THREE.MeshStandardMaterial());
+  let object;
+  if (source) {
+    let skinned = false;
+    source.traverse(n => { if (n.isSkinnedMesh) skinned = true; });
+    if (skinned) {
+      object = new THREE.Group();
+      source.traverse(n => {
+        if (!n.isMesh) return;
+        object.add(new THREE.Mesh(n.geometry, n.material));
+      });
+    } else {
+      object = source.clone();
+    }
+  } else {
+    object = new THREE.Mesh(new THREE.IcosahedronGeometry(.3, 1), new THREE.MeshStandardMaterial());
+  }
   const box = new THREE.Box3().setFromObject(object);
   const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
-  if (Math.max(size.x, size.y, size.z) > 0) object.position.sub(center);
-  view.model.scale.setScalar(.59 / (Math.max(size.x, size.y, size.z) || 1));
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+  const scaleFactor = .55 / maxDim;
+  object.scale.multiplyScalar(scaleFactor);
+  object.position.sub(center.multiplyScalar(scaleFactor));
+  view.model.scale.setScalar(1);
   object.traverse(mesh => {
     if (!mesh.isMesh) return;
     const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
