@@ -14,6 +14,7 @@ if (location.protocol === 'file:') document.write('<script src="./file-assets.js
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}
 </script>
+<script defer src="./shared/qrcode.js"></script>
 <script defer src="./app.js"></script>
 </head>
 <body>
@@ -27,13 +28,14 @@ if (location.protocol === 'file:') document.write('<script src="./file-assets.js
 <div class="stage-hud"><div class="actions"><a id="hud-cta" class="button primary" href="mailto:dhanuvanth@vinkand.com">Discuss this experience</a></div><p id="status" class="status" role="status">Preparing desktop preview…</p></div>
 </div>
 <aside class="panel">
-<section><h2>Scan mode</h2><div class="actions"><button class="primary" id="live">Start camera tracking</button><button id="simulate" aria-pressed="true">Simulate Brochure Target Scan (Desktop Preview)</button><button id="target">Printable target card</button></div></section>
+<section><h2>Scan mode</h2><div class="actions"><button class="primary" id="live">Start camera tracking</button><button id="simulate" aria-pressed="true">Simulate Brochure Target Scan (Desktop Preview)</button><button id="target">Printable target card</button><button id="qr-btn">Launch on Mobile / QR Code</button></div></section>
 <section><h2>Layers</h2><div id="layers" class="actions"></div><p id="layer-detail"></p></section>
 <section><h2>Model placement</h2><label>Scale <input id="scale" type="range" min=".4" max="2" value="1" step=".01"></label><label>Rotation <input id="rotation" type="range" min="-180" max="180" value="0"></label><p>Drag to rotate. Pinch or use the scale slider to zoom.</p></section>
+<section id="qr-panel"><h2>Scan QR on your phone</h2><div id="qr-box" class="qr"></div><p id="qr-url" class="url"></p></section>
 </aside>
 </section>
 </main>
 <footer><span>Engineered by VinKand Technologies</span><a href="mailto:dhanuvanth@vinkand.com">Discuss a deployment</a></footer>
-<dialog id="card" aria-labelledby="card-title"><h2 id="card-title">Printable target card</h2><p>Print the full image or display it on another device, then point the tracking camera at it.</p><img id="card-image" alt="MindAR tracking target"><div class="actions"><a class="button" id="download" download>Download target image</a><a class="button" id="open-target" target="_blank" rel="noopener">Open target image</a><button id="print">Print target image</button></div><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="card" aria-labelledby="card-title"><h2 id="card-title">Printable target card</h2><p>Print the full image or display it on another device, then point the tracking camera at it.</p><img id="card-image" alt="Tracking target"><div id="card-qr" class="qr"></div><div class="actions"><a class="button" id="download" download>Download target image</a><a class="button" id="open-target" target="_blank" rel="noopener">Open target image</a><button id="print">Print target image</button></div><form method="dialog"><button>Close</button></form></dialog>
 </body>
 </html>

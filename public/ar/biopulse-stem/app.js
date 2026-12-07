@@ -281,7 +281,18 @@ async function start() {
   $('hud-cta').href = config.ctaUrl;
   fallbackImage.src = $('card-image').src = $('download').href = $('open-target').href = asset(config.targetPreviewImage);
   $('download').download = config.targetPreviewImage.split(/[/?#]/).filter(Boolean).at(-1) || 'tracking-target';
+  const liveUrl = config.deployUrl || location.href;
+  if (typeof qrcode === 'function') {
+    const qrMatrix = qrcode(0, 'M');
+    qrMatrix.addData(liveUrl);
+    qrMatrix.make();
+    const svgHtml = qrMatrix.createSvgTag(4, 16);
+    if ($('qr-box')) $('qr-box').innerHTML = svgHtml;
+    if ($('card-qr')) $('card-qr').innerHTML = svgHtml;
+    if ($('qr-url')) $('qr-url').textContent = liveUrl;
+  }
   $('target').onclick = () => $('card').showModal();
+  if ($('qr-btn')) $('qr-btn').onclick = () => $('card').showModal();
   $('print').onclick = () => {
     document.body.classList.add('print-target');
     try { window.print(); } finally { document.body.classList.remove('print-target'); }
