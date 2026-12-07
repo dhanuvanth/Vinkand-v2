@@ -1,0 +1,15 @@
+{
+  "slug": "skyline-residences",
+  "clientName": "Skyline Residences",
+  "template": "model-viewer-configurator",
+  "vertical": "Real estate",
+  "budgetUsd": 440,
+  "deliveryTier": 1,
+  "deliveryLane": "Hermes Automated Delivery",
+  "engineeringOptions": [],
+  "deploymentUrls": {
+    "primary": "https://vinkand.com/ar/skyline-residences/",
+    "subdomain": "https://ar.vinkand.com/skyline-residences/"
+  },
+  "entry": "index.html"
+}

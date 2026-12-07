@@ -1,0 +1,71 @@
+{
+  "title": "The Villa Collection",
+  "brandName": "VinKand Interiors",
+  "category": "Interior finish studio",
+  "description": "Explore the sculptural lounge chair and specify a finish for your space.",
+  "priceLabel": "Available by specification",
+  "ctaText": "Request a finish consultation",
+  "modelUrl": "../../assets/models/modern-chair.glb",
+  "materialName": "03_Egg-chair",
+  "variants": [
+    {
+      "name": "Obsidian Matte",
+      "color": "#383842",
+      "metallic": 0.12,
+      "roughness": 0.78
+    },
+    {
+      "name": "Champagne Gold",
+      "color": "#e1b581",
+      "metallic": 0.65,
+      "roughness": 0.29
+    },
+    {
+      "name": "Titanium Silver",
+      "color": "#d9e3ec",
+      "metallic": 0.79,
+      "roughness": 0.32
+    },
+    {
+      "name": "Emerald Velvet",
+      "color": "#299070",
+      "metallic": 0.03,
+      "roughness": 0.88
+    },
+    {
+      "name": "Terracotta",
+      "color": "#bb6250",
+      "metallic": 0.05,
+      "roughness": 0.64
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "shell",
+      "label": "Sculpted Shell",
+      "description": "A continuous surface wraps around the seat and back.",
+      "position": [
+        "50%",
+        "79%",
+        "12%"
+      ],
+      "normal": "0m 0m 1m"
+    },
+    {
+      "id": "base",
+      "label": "Swivel Base",
+      "description": "The centered pedestal leaves an open footprint around the chair.",
+      "position": [
+        "79%",
+        "8%",
+        "60%"
+      ],
+      "normal": "1m 0m 0m"
+    }
+  ],
+  "template": "model-viewer-configurator",
+  "client_slug": "real-estate-villa",
+  "contactEmail": "dhanuvanth@vinkand.com",
+  "ctaUrl": "mailto:dhanuvanth@vinkand.com",
+  "replaceMaterialTextures": true
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "lumina-eyewear",
+  "clientName": "Lumina Eyewear",
+  "template": "mindar-face-tryon",
+  "vertical": "Luxury retail",
+  "budgetUsd": 480,
+  "deliveryTier": 1,
+  "deliveryLane": "Hermes Automated Delivery",
+  "engineeringOptions": [],
+  "deploymentUrls": {
+    "primary": "https://vinkand.com/ar/lumina-eyewear/",
+    "subdomain": "https://ar.vinkand.com/lumina-eyewear/"
+  },
+  "entry": "index.html"
+}

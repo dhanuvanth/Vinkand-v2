@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Finish Studio · VinKand</title>
+<link rel="stylesheet" href="./shared/site.css">
+<link rel="stylesheet" href="./styles.css">
+<script>window.VINKAND_AR_CONFIG = {"template": "model-viewer-configurator", "slug": "skyline-residences", "clientName": "Skyline Residences", "vertical": "Real estate", "title": "Skyline Residences", "subtitle": "Inspect a pre-construction villa study, compare exterior finishes and place the tabletop model in your space.", "budgetUsd": 440, "modelSrc": "./assets/villa-tabletop.glb", "iosSrc": "./assets/villa-tabletop.usdz", "shadowSoftness": 0.75, "autoRotate": false, "finishes": [{"name": "Honed Limestone", "color": "#d5c5af", "metallic": 0.03, "roughness": 0.78}, {"name": "Warm Travertine", "color": "#ab7850", "metallic": 0.04, "roughness": 0.65}, {"name": "Graphite Render", "color": "#534e50", "metallic": 0.12, "roughness": 0.73}, {"name": "Champagne Metal", "color": "#d8ba83", "metallic": 0.72, "roughness": 0.34}], "hotspots": [{"title": "Roof massing", "description": "Inspect the upper volumes above the main villa. Measurements reflect the tabletop study.", "position": "0m 0.233m 0m", "normal": "0m 1m 0m", "orbit": "25deg 38deg 85%"}, {"title": "Site footprint", "description": "Review the boundary of the tabletop base from the front elevation.", "position": "0m 0.01m 0.134m", "normal": "0m 0m 1m", "orbit": "0deg 75deg 90%"}], "deployUrl": "https://vinkand.com/ar/skyline-residences/"};</script>
+<script>
+if (location.protocol === 'file:') document.write('<script src="./file-assets.js"><' + '/script>');
+</script>
+
+<script>window.__VINKAND_DEFAULTS__ = {"title": "Product Finish Studio", "brandName": "VinKand Technologies", "category": "Interactive 3D inspection", "description": "Explore material finishes and inspect the demonstration model.", "priceLabel": "Available by specification", "ctaText": "Request a finish consultation", "modelUrl": "https://modelviewer.dev/shared-assets/models/Astronaut.glb", "variants": [{"name": "Obsidian Matte", "color": "#383842", "metallic": 0.12, "roughness": 0.78}, {"name": "Champagne Gold", "color": "#e1b581", "metallic": 0.65, "roughness": 0.29}, {"name": "Titanium Silver", "color": "#d9e3ec", "metallic": 0.79, "roughness": 0.32}, {"name": "Emerald Velvet", "color": "#299070", "metallic": 0.03, "roughness": 0.88}, {"name": "Terracotta", "color": "#bb6250", "metallic": 0.05, "roughness": 0.64}], "hotspots": [{"id": "shell", "label": "Helmet", "description": "Inspect the helmet assembly.", "position": ["50%", "79%", "12%"], "normal": "0m 0m 1m"}, {"id": "base", "label": "Boot assembly", "description": "Inspect the lower edge of the suit.", "position": ["79%", "8%", "60%"], "normal": "1m 0m 0m"}], "template": "model-viewer-configurator", "client_slug": "real-estate-villa", "contactEmail": "dhanuvanth@vinkand.com", "ctaUrl": "mailto:dhanuvanth@vinkand.com", "replaceMaterialTextures": false};</script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+<script defer src="./qrcode.js"></script>
+<script defer src="./shared/site.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><span class="brand" data-config="brandName"></span><span class="category" data-config="category"></span></header>
+<main>
+  <div class="intro"><h1 data-config="title"></h1><p data-config="description"></p></div>
+  <div class="layout">
+    <section class="stage" aria-label="Interactive 3D viewport">
+      <model-viewer id="viewer" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" interaction-prompt="none"><span slot="ar-button"></span><svg id="dimension-lines" aria-hidden="true" hidden></svg></model-viewer>
+      <span class="status" id="status" aria-live="polite">Loading preview</span>
+      <p class="stage-note" id="note" role="status" hidden></p>
+    </section>
+    <aside class="controls" aria-label="Experience controls">
+      <section class="control-group"><div class="section-label">Finish</div><strong id="variant"></strong><div class="row" id="swatches"></div></section><section class="control-group"><div class="section-label">Camera</div><div class="row" id="camera-presets"></div><div class="row"><button id="rotate" type="button">Auto-Rotate</button><button id="play" type="button">Play Animation</button></div></section><section class="control-group"><div class="section-label">Details</div><div class="row"><button id="hotspots" type="button">Toggle Dimensions</button></div><output id="dimensions"></output></section><section class="control-group"><div class="section-label">Lighting</div><label for="exposure">Exposure</label><input id="exposure" type="range" min="0.2" max="2.5" step="0.1" value="1"><label for="shadow-intensity">Shadow intensity</label><input id="shadow-intensity" type="range" min="0" max="2" step=".05">
+<label for="shadow-softness">Shadow softness</label><input id="shadow-softness" type="range" min="0" max="1" step=".05">
+<label for="environment">Environment</label><select id="environment"><option value="neutral">Neutral</option><option value="legacy">Studio</option></select>
+<button class="primary" id="ar" type="button">Launch in Room AR</button></section><section class="control-group"><div class="section-label">Share</div><div class="row"><button id="qr" type="button">Launch on Mobile / QR Code</button><button id="embed" type="button">Embed on Your Site</button></div></section>
+    </aside>
+  </div>
+  <section class="cta"><p data-config="priceLabel"></p><a class="button primary" data-config="ctaText" href="mailto:dhanuvanth@vinkand.com"></a></section>
+</main>
+<footer><span>Engineered by VinKand Technologies</span><a href="mailto:dhanuvanth@vinkand.com">dhanuvanth@vinkand.com</a><button id="escalation" type="button">Custom AR · Unity + Imagine WebAR / Needle Engine</button></footer>
+</body>
+</html>

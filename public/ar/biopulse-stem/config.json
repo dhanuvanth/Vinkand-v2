@@ -1,0 +1,32 @@
+{
+  "template": "mindar-image-tracker",
+  "slug": "biopulse-stem",
+  "clientName": "BioPulse STEM",
+  "vertical": "STEM education",
+  "title": "Anatomy beyond the page",
+  "subtitle": "Scan the printable marker to inspect a 3D heart or open the desktop simulation to explore the lesson.",
+  "budgetUsd": 390,
+  "modelSrc": "./assets/heart.glb",
+  "imageTargetSrc": "./assets/target-card-2.mind",
+  "targetPreviewImage": "./assets/target-card-2.svg",
+  "ctaText": "Discuss a classroom pilot",
+  "ctaUrl": "mailto:dhanuvanth@vinkand.com?subject=BioPulse%20classroom%20pilot",
+  "layers": [
+    {
+      "name": "Heart anatomy",
+      "description": "Inspect the exterior geometry of the heart and major vessels."
+    },
+    {
+      "name": "Heart mesh",
+      "description": "Switch to a wireframe view to see how the model surface is constructed.",
+      "wireframe": true,
+      "color": "#82e6de"
+    },
+    {
+      "name": "DNA structure",
+      "description": "Switch to the DNA model and inspect the double helix.",
+      "modelSrc": "./assets/dna.glb"
+    }
+  ],
+  "deployUrl": "https://vinkand.com/ar/biopulse-stem/"
+}

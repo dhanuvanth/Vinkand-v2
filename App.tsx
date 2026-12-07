@@ -7,6 +7,7 @@ import {
 import { SERVICES, STATS, TECH_PARTNERS, WORKFLOW, EXPLORATIONS, FAQ_ITEMS, TESTIMONIALS, BLOGS, IconMap, PRODUCTS, PORTFOLIO, PORTFOLIO_CATEGORIES, TEAM, CORE_VALUES, MILESTONES } from './constants';
 import SectionHeader from './components/SectionHeader';
 import AIConsultant from './components/AIConsultant';
+import { CommercialWebARPage, EducationalARPage, RealEstateARPage, VerticalShowcase, verticals } from './components/VerticalARPages';
 import logoImage from '@assets/logo/logo.png';
 import chairPosterImage from '@assets/modelImage/chair_image.png';
 
@@ -435,7 +436,7 @@ const HomePage: React.FC = () => {
                
                <div className="relative z-10 w-full h-full flex items-center justify-center">
                   <model-viewer 
-                    src="https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models@master/2.0/SheenChair/glTF-Binary/SheenChair.glb"
+                    src="/models/modern-chair.glb"
                     poster={chairPosterImage}
                     alt="A 3D model of a modern velvet chair"
                     shadow-intensity="1"
@@ -456,6 +457,8 @@ const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <VerticalShowcase />
 
       {/* 2. Authority Stats */}
       <section ref={statsRef} className="py-12 md:py-20 bg-slate-900 text-white relative overflow-hidden scale-up">
@@ -1063,7 +1066,7 @@ const PortfolioPage: React.FC = () => {
 };
 
 const ProductsPage: React.FC = () => {
-  useSEO("Elite SaaS Suite", "Premium ready-to-deploy enterprise solutions including Quick Look AR and PxlGenX.");
+  useSEO("Elite SaaS Suite", "Premium ready-to-deploy enterprise solutions including VinKand WebAR Factory and PxlGenX.");
   return (
     <div className="pt-28 pb-16 lg:pt-40 lg:pb-24">
     <div className="max-w-7xl mx-auto px-6 mb-16 md:mb-32 text-center fade-in-up visible">
@@ -1303,12 +1306,19 @@ const ContactPage: React.FC = () => {
   );
 };
 
+const VerticalRoute = ({ index, children }: { index: number; children: React.ReactNode }) => {
+  const { title, description } = verticals[index];
+  useSEO(title, description);
+  return children;
+};
+
 // --- Navbar & Footer ---
 
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const location = useLocation();
+  const solutions = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const handle = () => setScrolled(window.scrollY > 20);
@@ -1317,8 +1327,10 @@ const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
     setMenu(false);
+    solutions.current?.removeAttribute("open");
   }, [location]);
 
   // Lock body scroll when menu is open
@@ -1338,8 +1350,14 @@ const Navbar: React.FC = () => {
           <img src={logoImage} alt="VinKand Logo" className="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover drop-shadow-lg group-hover:scale-105 transition-transform" fetchPriority="high" width="48" height="48" />
           <span className="text-lg md:text-2xl font-bold tracking-tight text-slate-900">VinKand<span className="text-blue-600">.</span></span>
         </Link>
-        <div className="hidden lg:flex items-center gap-10 text-base font-bold text-slate-600">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8 text-base font-bold text-slate-600">
           <Link to="/" className="hover:text-blue-600 transition-colors">Home</Link>
+          <details ref={solutions} className="relative">
+            <summary className="cursor-pointer hover:text-blue-600">AR Solutions</summary>
+            <div className="absolute left-0 mt-3 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+              {verticals.map(({ route, label }) => <Link key={route} to={route} className="block rounded-lg px-3 py-2 hover:bg-blue-50 hover:text-blue-700">{label}</Link>)}
+            </div>
+          </details>
           <Link to="/about" className="hover:text-blue-600 transition-colors">About</Link>
           <Link to="/portfolio" className="hover:text-blue-600 transition-colors">Works</Link>
           <Link to="/products" className="hover:text-blue-600 transition-colors">Products</Link>
@@ -1364,6 +1382,7 @@ const Navbar: React.FC = () => {
           <Link to="/portfolio" onClick={() => setMenu(false)} className="border-b border-slate-100 pb-4">Portfolio</Link>
           <Link to="/products" onClick={() => setMenu(false)} className="border-b border-slate-100 pb-4">Products</Link>
           <Link to="/blog" onClick={() => setMenu(false)} className="border-b border-slate-100 pb-4">Blog</Link>
+          {verticals.map(({ route, label }) => <Link key={route} to={route} onClick={() => setMenu(false)} className="border-b border-slate-100 pb-4">{label}</Link>)}
           <Link to="/contact" onClick={() => setMenu(false)} className="border-b border-slate-100 pb-4">Contact</Link>
           <Link to="/contact" onClick={() => setMenu(false)} className="bg-blue-600 text-white p-4 rounded-xl text-center shadow-lg mt-4">Start Project</Link>
         </div>
@@ -1374,7 +1393,7 @@ const Navbar: React.FC = () => {
 
 const Footer: React.FC = () => (
   <footer className="bg-slate-900 text-slate-400 py-12 md:py-20 border-t border-slate-800 text-sm">
-    <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
+    <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-5 gap-12 mb-12">
       <div className="col-span-1 md:col-span-2">
         <Link to="/" className="flex items-center gap-3 mb-6 text-white text-2xl font-bold group">
           <img src={logoImage} alt="VinKand Logo" className="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover drop-shadow-lg group-hover:scale-105 transition-transform" fetchPriority="high" width="48" height="48" />
@@ -1430,6 +1449,12 @@ const Footer: React.FC = () => (
         </div>
       </div>
       <div>
+        <h4 className="text-white font-bold mb-6 text-lg">AR/VR Solutions</h4>
+        <div className="flex flex-col gap-4 font-medium">
+          {verticals.map(({ route, label }) => <Link key={route} to={route} className="hover:text-blue-400 transition-colors">{label}</Link>)}
+        </div>
+      </div>
+      <div>
         <h4 className="text-white font-bold mb-6 text-lg">Legal</h4>
         <div className="flex flex-col gap-4 font-medium">
           <Link to="/privacy" className="hover:text-blue-400 transition-colors">Privacy Policy</Link>
@@ -1460,6 +1485,9 @@ const AppContent: React.FC = () => {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/services/:id" element={<ServiceDetailPage />} />
+          <Route path="/real-estate-ar" element={<VerticalRoute index={0}><RealEstateARPage /></VerticalRoute>} />
+          <Route path="/educational-ar" element={<VerticalRoute index={1}><EducationalARPage /></VerticalRoute>} />
+          <Route path="/commercial-webar" element={<VerticalRoute index={2}><CommercialWebARPage /></VerticalRoute>} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/products" element={<ProductsPage />} />

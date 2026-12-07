@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print-to-AR Inspector</title>
+<link rel="stylesheet" href="./shared/site.css">
+<link rel="stylesheet" href="./styles.css">
+<script>window.VINKAND_AR_CONFIG = {"template": "mindar-image-tracker", "slug": "biopulse-stem", "clientName": "BioPulse STEM", "vertical": "STEM education", "title": "Anatomy beyond the page", "subtitle": "Scan the printable marker to inspect a 3D heart or open the desktop simulation to explore the lesson.", "budgetUsd": 390, "modelSrc": "./assets/heart.glb", "imageTargetSrc": "./assets/target-card-2.mind", "targetPreviewImage": "./assets/target-card-2.svg", "ctaText": "Discuss a classroom pilot", "ctaUrl": "mailto:dhanuvanth@vinkand.com?subject=BioPulse%20classroom%20pilot", "layers": [{"name": "Heart anatomy", "description": "Inspect the exterior geometry of the heart and major vessels."}, {"name": "Heart mesh", "description": "Switch to a wireframe view to see how the model surface is constructed.", "wireframe": true, "color": "#82e6de"}, {"name": "DNA structure", "description": "Switch to the DNA model and inspect the double helix.", "modelSrc": "./assets/dna.glb"}], "deployUrl": "https://vinkand.com/ar/biopulse-stem/"};</script>
+<script>
+if (location.protocol === 'file:') document.write('<script src="./file-assets.js"><' + '/script>');
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}
+</script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><span id="brand" class="brand"></span><a href="mailto:dhanuvanth@vinkand.com">Inquire about WebAR</a></header>
+<main>
+<div class="intro"><h1 id="title">Print-to-AR Inspector</h1><p id="subtitle"></p></div>
+<section class="layout">
+<div class="stage">
+<div id="preview" class="viewport" aria-label="Interactive target preview"></div>
+<div id="camera" class="viewport" aria-label="Live target tracking" hidden></div>
+<div class="stage-hud"><div class="actions"><a id="hud-cta" class="button primary" href="mailto:dhanuvanth@vinkand.com">Discuss this experience</a></div><p id="status" class="status" role="status">Preparing desktop preview…</p></div>
+</div>
+<aside class="panel">
+<section><h2>Scan mode</h2><div class="actions"><button class="primary" id="live">Start camera tracking</button><button id="simulate" aria-pressed="true">Simulate Brochure Target Scan (Desktop Preview)</button><button id="target">Printable target card</button></div></section>
+<section><h2>Layers</h2><div id="layers" class="actions"></div><p id="layer-detail"></p></section>
+<section><h2>Model placement</h2><label>Scale <input id="scale" type="range" min=".4" max="2" value="1" step=".01"></label><label>Rotation <input id="rotation" type="range" min="-180" max="180" value="0"></label><p>Drag to rotate. Pinch or use the scale slider to zoom.</p></section>
+</aside>
+</section>
+</main>
+<footer><span>Engineered by VinKand Technologies</span><a href="mailto:dhanuvanth@vinkand.com">Discuss a deployment</a></footer>
+<dialog id="card" aria-labelledby="card-title"><h2 id="card-title">Printable target card</h2><p>Print the full image or display it on another device, then point the tracking camera at it.</p><img id="card-image" alt="MindAR tracking target"><div class="actions"><a class="button" id="download" download>Download target image</a><a class="button" id="open-target" target="_blank" rel="noopener">Open target image</a><button id="print">Print target image</button></div><form method="dialog"><button>Close</button></form></dialog>
+</body>
+</html>

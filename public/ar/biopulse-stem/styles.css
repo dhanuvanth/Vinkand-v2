@@ -1,0 +1,13 @@
+.viewport,.viewport>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.25rem;display:grid;align-content:start;gap:1.15rem}
+.panel section+section{border-top:1px solid var(--line);padding-top:1.15rem}
+.panel h2{font-size:1.5rem;margin-bottom:.7rem}
+.panel label{display:block;color:var(--muted);margin-top:.5rem}
+.panel input[type=range]{width:100%;accent-color:var(--accent)}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.stage-hud{position:absolute;z-index:3;left:1rem;right:1rem;bottom:1rem;pointer-events:none}
+.stage-hud .status{position:static;width:fit-content}
+.stage-hud a{pointer-events:auto}
+#card img{display:block;width:100%;height:auto;margin:1rem 0}
+#card form{margin-top:1rem}
+@media print{body.print-target>*{display:none!important}body.print-target dialog[open]{display:block!important;position:static;background:white;color:black;border:0;max-height:none;width:100%}body.print-target dialog img{width:100%}body.print-target dialog :is(h2,p,button,a){display:none!important}}

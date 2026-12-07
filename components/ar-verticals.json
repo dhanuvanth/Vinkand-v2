@@ -1,0 +1,35 @@
+[
+  {
+    "route": "/real-estate-ar",
+    "label": "Real Estate",
+    "title": "Real Estate WebAR & Architectural 3D",
+    "h1": "Sell the space before it’s built.",
+    "description": "Turn property brochures into interactive floorplans, tabletop villa models and full-scale WebAR walkthroughs for pre-construction buyers.",
+    "text": "Give buyers in the US, Australia, Europe and the UK an interactive view of unbuilt properties. Use QR-enabled brochures, tabletop villa and tower models, interactive floorplans and full-scale walkthroughs to support faster pre-sales.",
+    "service": "Architectural visualization and real estate WebAR",
+    "subject": "Real Estate WebAR Demo Request",
+    "cta": "Request a property demo"
+  },
+  {
+    "route": "/educational-ar",
+    "label": "Education & STEM",
+    "title": "Educational WebAR & Interactive STEM Labs",
+    "h1": "Turn the textbook into a spatial lab.",
+    "description": "Bring anatomy and molecular structure to life with interactive 3D, MindAR textbook triggers and browser-based STEM labs for schools and universities.",
+    "text": "Bring K–12, university and medical textbooks to life with MindAR image targets and interactive 3D anatomy and molecular models. Students can explore on Chromebooks, iPads and phones directly in the browser.",
+    "service": "Educational augmented reality and interactive STEM development",
+    "subject": "Educational AR Pilot Request",
+    "cta": "Request a curriculum pilot"
+  },
+  {
+    "route": "/commercial-webar",
+    "label": "Commercial WebAR",
+    "title": "Commercial WebAR, 3D Configurators & Try-On",
+    "h1": "Let customers try before they buy.",
+    "description": "Build zero-app 3D product configurators, QR packaging activations and real-time face try-on for ecommerce and retail campaigns.",
+    "text": "Use interactive product finishes, MindAR packaging activations and 52-blendshape face try-on to help customers evaluate products in the browser. Campaigns can target up to 40% conversion lift, with results measured against a control.",
+    "service": "Ecommerce product configurators and virtual try-on development",
+    "subject": "Commercial WebAR Configurator Inquiry",
+    "cta": "Discuss your campaign"
+  }
+]

@@ -39,7 +39,7 @@ PRICING & ENGAGEMENT MODELS:
 
 CASE STUDIES (REFERENCE IF ASKED):
 - ArchBIM: Reduced overhead by 22% using our AI logic.
-- AnyLine: Revenue-generating spatial computing product.
+- Veyra Spatial: Revenue-generating spatial computing product.
 - Givaudan: Secure API encryption passing external audits.
 
 CONTACT INFO:

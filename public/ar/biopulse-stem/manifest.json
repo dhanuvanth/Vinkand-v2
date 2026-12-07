@@ -1,0 +1,15 @@
+{
+  "slug": "biopulse-stem",
+  "clientName": "BioPulse STEM",
+  "template": "mindar-image-tracker",
+  "vertical": "STEM education",
+  "budgetUsd": 390,
+  "deliveryTier": 1,
+  "deliveryLane": "Hermes Automated Delivery",
+  "engineeringOptions": [],
+  "deploymentUrls": {
+    "primary": "https://vinkand.com/ar/biopulse-stem/",
+    "subdomain": "https://ar.vinkand.com/biopulse-stem/"
+  },
+  "entry": "index.html"
+}

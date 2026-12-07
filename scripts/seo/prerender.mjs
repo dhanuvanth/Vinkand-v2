@@ -23,6 +23,7 @@ const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
 const SHELL_PATH = path.join(DIST, "index.html");
 const SITE = "https://vinkand.com";
+const verticals = JSON.parse(readFileSync(path.join(ROOT, "components", "ar-verticals.json"), "utf8"));
 
 if (!existsSync(SHELL_PATH)) {
   console.error("dist/index.html missing — run `vite build` first.");
@@ -165,6 +166,8 @@ write("/", page({
     <ul>${services.map((s) => `<li><a href="/services/${s.id}">${esc(s.title)}</a> — ${esc(s.description)}</li>`).join("")}</ul>
     <h2>Insights</h2>
     <ul>${blogs.map((b) => `<li><a href="/blog/${b.id}">${esc(b.title)}</a> — ${esc(b.excerpt)}</li>`).join("")}</ul>
+    <h2>B2B WebAR &amp; Spatial Verticals</h2>
+    <ul>${verticals.map((v) => `<li><a href="${v.route}">${esc(v.label)}</a></li>`).join("")}</ul>
     <p><a href="/contact">Contact VinKand</a></p>`,
 }));
 
@@ -220,6 +223,19 @@ for (const b of blogs) {
 }
 
 const STATIC = [
+  ...verticals.map((vertical) => ({
+    ...vertical,
+    priority: "0.9",
+    title: `${vertical.title} | VinKand Technologies`,
+    ld: {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: vertical.service,
+      description: vertical.description,
+      url: `${SITE}${vertical.route}`,
+      provider: { "@type": "Organization", name: "VinKand Technologies", url: SITE, email: "dhanuvanth@vinkand.com" },
+    },
+  })),
   { route: "/about", title: "About VinKand Technologies", description: "Who we are and how we work with clients.", h1: "About VinKand Technologies", text: "VinKand Technologies is a software studio based in Tamil Nadu, India, building AI systems, AR experiences and web platforms." },
   { route: "/contact", title: "Contact VinKand Technologies", description: "Get in touch with VinKand Technologies about AI, AR or web development work.", h1: "Contact VinKand Technologies", text: "Tell us what you are building and we will get back to you." },
   { route: "/products", title: "Products | VinKand Technologies", description: "Software products built by VinKand Technologies.", h1: "Products", text: "Software products built and operated by VinKand Technologies." },
@@ -231,7 +247,10 @@ const STATIC = [
 for (const s of STATIC) {
   write(s.route, page({
     title: s.title, description: s.description, canonical: `${SITE}${s.route}`,
-    inner: `<h1>${esc(s.h1)}</h1><p>${esc(s.text)}</p><p><a href="/contact">Contact us</a></p>`,
+    ld: s.ld,
+    inner: `<h1>${esc(s.h1)}</h1><p>${esc(s.text)}</p>
+      ${s.subject ? `<section id="demo"><h2>${esc(s.service)}</h2><p>Explore browser-based 3D with &lt;model-viewer&gt;, MindAR and Three.js. Custom experiences also use Unity + Imagine WebAR and Needle Engine.</p><p><a href="mailto:dhanuvanth@vinkand.com?subject=${encodeURIComponent(s.subject)}">${esc(s.cta)}</a></p></section>` : ""}
+      <p><a href="/contact">Contact us</a></p>`,
   }));
 }
 
@@ -242,7 +261,7 @@ const urls = [
   ...services.map((s) => ({ loc: `${SITE}/services/${s.id}`, pri: "0.8" })),
   { loc: `${SITE}/blog`, pri: "0.7" },
   ...blogs.map((b) => ({ loc: `${SITE}/blog/${b.id}`, pri: "0.6" })),
-  ...STATIC.map((s) => ({ loc: `${SITE}${s.route}`, pri: "0.5" })),
+  ...STATIC.map((s) => ({ loc: `${SITE}${s.route}`, pri: s.priority ?? "0.5" })),
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

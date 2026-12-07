@@ -1,0 +1,56 @@
+{
+  "template": "model-viewer-configurator",
+  "slug": "skyline-residences",
+  "clientName": "Skyline Residences",
+  "vertical": "Real estate",
+  "title": "Skyline Residences",
+  "subtitle": "Inspect a pre-construction villa study, compare exterior finishes and place the tabletop model in your space.",
+  "budgetUsd": 440,
+  "modelSrc": "./assets/villa-tabletop.glb",
+  "iosSrc": "./assets/villa-tabletop.usdz",
+  "shadowSoftness": 0.75,
+  "autoRotate": false,
+  "finishes": [
+    {
+      "name": "Honed Limestone",
+      "color": "#d5c5af",
+      "metallic": 0.03,
+      "roughness": 0.78
+    },
+    {
+      "name": "Warm Travertine",
+      "color": "#ab7850",
+      "metallic": 0.04,
+      "roughness": 0.65
+    },
+    {
+      "name": "Graphite Render",
+      "color": "#534e50",
+      "metallic": 0.12,
+      "roughness": 0.73
+    },
+    {
+      "name": "Champagne Metal",
+      "color": "#d8ba83",
+      "metallic": 0.72,
+      "roughness": 0.34
+    }
+  ],
+  "hotspots": [
+    {
+      "title": "Roof massing",
+      "description": "Inspect the upper volumes above the main villa. Measurements reflect the tabletop study.",
+      "position": "0m 0.233m 0m",
+      "normal": "0m 1m 0m",
+      "orbit": "25deg 38deg 85%"
+    },
+    {
+      "title": "Site footprint",
+      "description": "Review the boundary of the tabletop base from the front elevation.",
+      "position": "0m 0.01m 0.134m",
+      "normal": "0m 0m 1m",
+      "orbit": "0deg 75deg 90%"
+    }
+  ],
+  "deployUrl": "https://vinkand.com/ar/skyline-residences/"
+}

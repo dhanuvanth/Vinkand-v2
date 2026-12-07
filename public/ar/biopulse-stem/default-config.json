@@ -1,0 +1,44 @@
+{
+  "title": "Inside the Human Heart",
+  "brandName": "VinKand Learning",
+  "category": "Interactive anatomy atlas",
+  "description": "Explore the pathways that carry blood through the heart, then scan the printed lesson to place it on your page.",
+  "priceLabel": "STEM classroom edition",
+  "ctaText": "Discuss a classroom deployment",
+  "modelUrl": "../../assets/models/heart.glb",
+  "imageTargetSrc": "./assets/target-card.mind",
+  "targetImageUrl": "./assets/target-card.svg",
+  "callouts": [
+    {
+      "label": "Aorta",
+      "description": "The aorta carries oxygen-rich blood from the left ventricle to the body.",
+      "position": [
+        0.1,
+        0.31,
+        0.09
+      ]
+    },
+    {
+      "label": "Ventricles",
+      "description": "The ventricles pump blood to the lungs and the rest of the body.",
+      "position": [
+        -0.12,
+        -0.09,
+        0.12
+      ]
+    },
+    {
+      "label": "Pulmonary circuit",
+      "description": "The pulmonary arteries carry blood from the heart to the lungs.",
+      "position": [
+        -0.18,
+        0.18,
+        0.12
+      ]
+    }
+  ],
+  "template": "mindar-image-tracker",
+  "client_slug": "edtech-textbook-ar",
+  "contactEmail": "dhanuvanth@vinkand.com",
+  "ctaUrl": "mailto:dhanuvanth@vinkand.com"
+}

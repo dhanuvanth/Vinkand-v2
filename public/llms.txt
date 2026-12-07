@@ -16,3 +16,12 @@
 - [VR Training: The New Industrial Standard](https://vinkand.com/blog/b4): Reducing risk and operational costs through immersive simulation training.
 - [Predictive Analytics in Supply Chain](https://vinkand.com/blog/b5): How AI models are anticipating disruptions before they happen.
 - [The B2B Mobile Experience Gap](https://vinkand.com/blog/b6): Why enterprise mobile apps must match consumer standards to drive adoption.
+
+## B2B WebAR and Spatial Solutions
+- [Real Estate WebAR](https://vinkand.com/real-estate-ar) for pre-sales visualization, brochure tracking, tabletop placement and full-scale property walkthroughs.
+- [Educational AR](https://vinkand.com/educational-ar) for interactive anatomy and STEM labs, textbook image targets and curriculum integration.
+- [Commercial WebAR](https://vinkand.com/commercial-webar) for product configurators, QR packaging activations and face try-on.
+
+Browser demos and rapid pilots use `<model-viewer>`, MindAR and Three.js. Custom enterprise experiences use Unity + Imagine WebAR (ImageTracker and WorldTracker) and Needle Engine.
+
+Contact dhanuvanth@vinkand.com for a demo, pilot or campaign inquiry.

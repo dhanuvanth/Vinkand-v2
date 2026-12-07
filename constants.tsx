@@ -107,7 +107,7 @@ export const FAQ_ITEMS = [
   { question: "Is there a trial period or proof-of-concept phase?", answer: "We typically start with a 4-week 'Discovery & Prototype' phase. This allows stakeholders to validate the solution's ROI with a working PoC before committing to full-scale development." }
 ];
 
-export const TECH_PARTNERS = ["ArchBIM", "AnyLine", "Givaudan", "Bloomsburg Museum", "NALA Art", "BoxABL", "Asian Paints", "Meta", "Shopify Plus", "Verizon"];
+export const TECH_PARTNERS = ["ArchBIM", "Veyra Spatial", "Givaudan", "Bloomsburg Museum", "NALA Art", "BoxABL", "Asian Paints", "Meta", "Shopify Plus", "Verizon"];
 
 export const TESTIMONIALS: Testimonial[] = [
   { 
@@ -122,7 +122,7 @@ export const TESTIMONIALS: Testimonial[] = [
     id: 't2', 
     name: 'Marcus Chen', 
     role: 'Founder', 
-    company: 'AnyLine', 
+    company: 'Veyra Spatial',
     content: 'The spatial computing solution they delivered is years ahead of the market. They translated our abstract vision into a stable, revenue-generating product.', 
     avatar: testimonial2
   },
@@ -297,12 +297,12 @@ export const MILESTONES = [
 export const PRODUCTS: Product[] = [
   { 
     id: 'p1', 
-    name: 'Quick Look AR', 
+    name: 'VinKand WebAR Factory',
     tagline: 'Create Immersive AR Content', 
     description: 'A platform to transform products into interactive Augmented Reality (AR) experiences in minutes without any coding. It allows businesses to showcase products in AR, enhancing user engagement and visualization.', 
     features: ['Easy Model Upload', 'Instant QR Access', 'Analytics Dashboard', 'No Coding Required'], 
     image: 'https://images.unsplash.com/photo-1633511090164-b43840ea1607?auto=format&fit=crop&q=80&w=800',
-    url: 'https://quicklookar.com/'
+    url: 'https://vinkand.com/commercial-webar'
   },
   { 
     id: 'p2', 

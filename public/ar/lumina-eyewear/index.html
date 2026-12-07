@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Try-On Studio</title>
+<link rel="stylesheet" href="./shared/site.css">
+<link rel="stylesheet" href="./styles.css">
+<script>window.VINKAND_AR_CONFIG = {"template": "mindar-face-tryon", "slug": "lumina-eyewear", "clientName": "Lumina Eyewear", "vertical": "Luxury retail", "title": "Lumina Eyewear", "subtitle": "Compare frame finishes in the product studio and preview the fit with your camera.", "budgetUsd": 480, "ctaText": "Discuss a retail pilot", "ctaUrl": "mailto:dhanuvanth@vinkand.com?subject=Lumina%20retail%20pilot", "skus": [{"name": "Contour optical", "shape": "optical"}, {"name": "Contour sun", "shape": "sun"}, {"name": "Mobile hardware demo (studio only)", "studioOnly": true, "modelSrc": "./assets/iphone_16_pro_max.glb"}], "finishes": [{"name": "Champagne Gold", "color": "#d8ab73", "metallic": 0.88, "roughness": 0.26}, {"name": "Obsidian Matte", "color": "#313345", "metallic": 0.45, "roughness": 0.76}, {"name": "Rose Alloy", "color": "#dc8b84", "metallic": 0.75, "roughness": 0.32}, {"name": "Ice Titanium", "color": "#94c7e0", "metallic": 0.9, "roughness": 0.28}], "deployUrl": "https://vinkand.com/ar/lumina-eyewear/"};</script>
+<script>
+if (location.protocol === 'file:') document.write('<script src="./file-assets.js"><' + '/script>');
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"}}
+</script>
+<script defer src="./app.js"></script>
+</head>
+<body data-entry="tryon">
+<header><span id="brand" class="brand"></span><a href="mailto:dhanuvanth@vinkand.com">Inquire about virtual try-on</a></header>
+<main>
+<div class="intro"><h1 id="title">Virtual Try-On Studio</h1><p id="subtitle"></p></div>
+<section class="layout">
+<div class="stage">
+<div id="studio" class="viewport" aria-label="Interactive product studio"></div>
+<div id="camera" class="viewport" aria-label="Live face tracking" hidden></div>
+<div class="stage-hud"><div class="actions"><a id="hud-cta" class="button primary" href="mailto:dhanuvanth@vinkand.com">Discuss a deployment</a></div><p id="status" class="status" role="status">Preparing the studio…</p></div>
+</div>
+<aside class="panel">
+<section><h2>Experience</h2><div class="actions"><button id="studio-mode" aria-pressed="true">3D Product Studio</button><button id="live-mode" aria-pressed="false">Live Face Try-On</button></div></section>
+<section><h2>SKU &amp; finish</h2><label>Product <select id="sku"></select></label><div id="finishes" class="actions"></div></section>
+<section><h2>Lighting</h2><div id="lighting" class="actions"></div></section>
+<section><h2>Camera choreography</h2><div id="views" class="actions"></div></section>
+</aside>
+</section>
+</main>
+<footer><span>Engineered by VinKand Technologies</span><a href="mailto:dhanuvanth@vinkand.com">Discuss a deployment</a></footer>
+</body>
+</html>

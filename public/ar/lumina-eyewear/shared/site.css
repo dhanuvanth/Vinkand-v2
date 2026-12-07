@@ -1,0 +1,48 @@
+:root{color-scheme:dark;--ink:#f6f1e7;--muted:#c2bcb1;--accent:#e8c899;--line:#ffffff25;--panel:#151818;--base:#101212;font:15px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 14% 5%,#292824,transparent 55%),var(--base)}
+button,a,input{touch-action:manipulation}
+button,a{color:inherit}
+button,.button{font:inherit;padding:.58rem .8rem;border:1px solid var(--line);border-radius:.55rem;background:#ffffff09;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;min-height:42px}
+button:hover,.button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button[aria-pressed="true"],.primary{background:var(--accent);color:#171612;border-color:var(--accent);font-weight:650}
+button:disabled{opacity:.55;cursor:default}
+header,main,footer{width:min(1320px,calc(100% - 3rem));margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-bottom:1px solid var(--line);padding-block:1rem}
+.brand{font:600 1rem system-ui;letter-spacing:.085em}
+.category,.status,.section-label{color:var(--accent);font-size:.75rem;text-transform:uppercase;letter-spacing:.095em}
+.intro{padding:1.4rem 0 1.25rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+h1{font-size:clamp(2.55rem,6vw,5rem);letter-spacing:-.055em}
+h2{font-size:1.8rem}
+p{margin:.55rem 0 0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(255px,1fr);gap:1rem}
+.stage,.controls,.cta{border:1px solid var(--line);border-radius:1rem}
+.stage{position:relative;min-height:clamp(440px,57vh,710px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 63%,#494236,#1b1e1e 55%,#111313 90%)}
+.screen,.live,model-viewer{position:absolute;inset:0;width:100%;height:100%}
+.live{overflow:hidden;background:#131516;isolation:isolate}
+.stage canvas{display:block}
+.status{position:absolute;z-index:3;top:1rem;left:1rem;background:#141616ed;padding:.45rem .7rem;border-radius:.4rem;border:1px solid var(--line);max-width:calc(100% - 2rem)}
+.stage-note{position:absolute;z-index:3;bottom:1rem;left:1rem;right:1rem;width:fit-content;max-width:calc(100% - 2rem);padding:.5rem .75rem;border-radius:.45rem;background:#141616ed;color:var(--ink);font-size:.83rem;pointer-events:none}
+.controls{background:#171a1aeb;padding:1.15rem;display:grid;gap:1rem;align-content:start}
+.control-group{display:grid;gap:.55rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.control-group:last-child{border:0;padding-bottom:0}
+.row{display:flex;flex-wrap:wrap;gap:.45rem}
+.stack{display:grid;gap:.45rem}
+input[type="range"]{width:100%;accent-color:var(--accent)}
+input[type="color"]{width:3.4rem;height:2rem;padding:0;border:0;background:none}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1rem 0;background:#22211d;padding:.85rem 1.15rem}
+.cta p{margin:0}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem;padding:0 0 1rem;color:var(--muted);font-size:.82rem}
+footer button{margin-left:auto}
+dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:1rem;width:min(34rem,calc(100% - 2rem));padding:1.4rem;max-height:90vh}
+dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+dialog img{display:block;width:100%;max-height:57vh;object-fit:contain;margin:1rem 0}
+dialog textarea{width:100%;height:6rem;resize:vertical;margin:.4rem 0;background:#0d1010;color:var(--ink);padding:.65rem;border:1px solid var(--line);border-radius:.4rem}
+dialog .control-group{margin-top:.7rem}
+.qr svg{display:block;margin:1rem auto;width:min(100%,250px);height:auto;background:white;shape-rendering:crispEdges}
+.url{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:740px){header,main,footer{width:calc(100% - 1.5rem)}.layout{grid-template-columns:1fr}.stage{min-height:clamp(355px,55vh,530px)}.cta{align-items:flex-start;flex-direction:column}footer button{margin-left:0}}

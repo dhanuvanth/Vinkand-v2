@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mindar-face-tryon",
+  "type": "object",
+  "properties": {
+    "clientName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vertical": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelSrc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deployUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ctaText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ctaUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template": {
+      "enum": [
+        "model-viewer-configurator",
+        "mindar-image-tracker",
+        "mindar-face-tryon",
+        "threejs-effects"
+      ]
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "budgetUsd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "faceModelSrc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "faceScale": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 100
+    },
+    "faceOffset": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "blendshapes": {
+      "type": "boolean"
+    },
+    "finishes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "metallic": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "roughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "metallic",
+          "roughness"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "skus": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shape": {
+            "enum": [
+              "optical",
+              "sun"
+            ]
+          },
+          "modelSrc": {
+            "type": "string",
+            "minLength": 1
+          },
+          "faceModelSrc": {
+            "type": "string",
+            "minLength": 1
+          },
+          "studioOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

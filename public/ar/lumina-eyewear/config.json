@@ -1,0 +1,53 @@
+{
+  "template": "mindar-face-tryon",
+  "slug": "lumina-eyewear",
+  "clientName": "Lumina Eyewear",
+  "vertical": "Luxury retail",
+  "title": "Lumina Eyewear",
+  "subtitle": "Compare frame finishes in the product studio and preview the fit with your camera.",
+  "budgetUsd": 480,
+  "ctaText": "Discuss a retail pilot",
+  "ctaUrl": "mailto:dhanuvanth@vinkand.com?subject=Lumina%20retail%20pilot",
+  "skus": [
+    {
+      "name": "Contour optical",
+      "shape": "optical"
+    },
+    {
+      "name": "Contour sun",
+      "shape": "sun"
+    },
+    {
+      "name": "Mobile hardware demo (studio only)",
+      "studioOnly": true,
+      "modelSrc": "./assets/iphone_16_pro_max.glb"
+    }
+  ],
+  "finishes": [
+    {
+      "name": "Champagne Gold",
+      "color": "#d8ab73",
+      "metallic": 0.88,
+      "roughness": 0.26
+    },
+    {
+      "name": "Obsidian Matte",
+      "color": "#313345",
+      "metallic": 0.45,
+      "roughness": 0.76
+    },
+    {
+      "name": "Rose Alloy",
+      "color": "#dc8b84",
+      "metallic": 0.75,
+      "roughness": 0.32
+    },
+    {
+      "name": "Ice Titanium",
+      "color": "#94c7e0",
+      "metallic": 0.9,
+      "roughness": 0.28
+    }
+  ],
+  "deployUrl": "https://vinkand.com/ar/lumina-eyewear/"
+}

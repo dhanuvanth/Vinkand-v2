@@ -30,6 +30,8 @@ export default defineConfig(({ mode }) => {
             manualChunks: {
               'react-vendor': ['react', 'react-dom', 'react-router-dom'],
               'lucide': ['lucide-react'],
+              'model-viewer': ['@google/model-viewer'],
+              'three': ['three'],
             }
           }
         },

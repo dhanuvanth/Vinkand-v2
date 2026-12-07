@@ -1,0 +1,11 @@
+.swatch{flex:1 1 9rem;justify-content:flex-start;text-align:left}
+.swatch-dot{width:1rem;height:1rem;border:1px solid #ffffff50;border-radius:50%;background:var(--swatch);flex:none}
+.pin{display:grid;place-content:center;min-height:0;width:1.7rem;height:1.7rem;border-radius:50%;padding:0;background:#e9cc9d;color:#171612;box-shadow:0 0 0 4px #e9cc9d38}
+.pin[data-visible="false"]{opacity:.45}
+.pin-card{display:block;position:absolute;left:2rem;top:-1rem;width:clamp(8rem,28vw,12.5rem);padding:.65rem;background:#171918;border:1px solid var(--line);border-radius:.5rem;color:var(--ink);text-align:left;font-weight:400;pointer-events:none}
+#dimension-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#dimension-lines line{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 4}
+#dimension-lines circle{fill:var(--accent)}
+#dimensions{color:var(--accent);font-size:.82rem}
+.dimension-anchor{visibility:hidden;pointer-events:none}
+#environment{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.4rem;padding:.4rem}

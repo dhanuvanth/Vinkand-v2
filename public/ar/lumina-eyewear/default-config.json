@@ -1,0 +1,38 @@
+{
+  "title": "Frame Fitting Studio",
+  "brandName": "VinKand Eyewear",
+  "category": "Virtual eyewear try-on",
+  "description": "Compare frames and lens tints in the studio or fit the collection with your camera.",
+  "priceLabel": "Eyewear collection",
+  "ctaText": "Inquire about a fitting",
+  "skus": [
+    {
+      "name": "Cyber Titanium",
+      "style": "round",
+      "frame": "#b8c6d4",
+      "lens": "#506c8a"
+    },
+    {
+      "name": "Rose Gold Aviator",
+      "style": "aviator",
+      "frame": "#ebaa92",
+      "lens": "#a75d58"
+    },
+    {
+      "name": "Matte Onyx Spatial Visor",
+      "style": "visor",
+      "frame": "#272734",
+      "lens": "#585a83"
+    },
+    {
+      "name": "Emerald Mirror",
+      "style": "square",
+      "frame": "#80b8a4",
+      "lens": "#2bb98c"
+    }
+  ],
+  "template": "mindar-face-tryon",
+  "client_slug": "brand-eyewear-tryon",
+  "contactEmail": "dhanuvanth@vinkand.com",
+  "ctaUrl": "mailto:dhanuvanth@vinkand.com"
+}
