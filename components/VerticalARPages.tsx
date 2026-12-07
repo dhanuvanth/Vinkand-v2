@@ -370,11 +370,8 @@ function TextbookSimulator({ asset }: { asset: Asset }) {
     <h2>Textbook image-target simulator</h2>
     <p>Preview the MindAR scan flow with a sample biology page. In a deployed lesson, MindAR estimates the printed target’s pose and Three.js keeps the model and study layer attached to the page.</p>
     {!scanned && <div className="ar-scan-stage">
-      <div className="ar-textbook"><span>BIOLOGY FIELD GUIDE</span>
-        <strong>{isHeart ? 'The circulatory system' : 'DNA and inheritance'}</strong>
-        <div className={`ar-textbook-diagram ${isHeart ? 'ar-diagram-heart' : 'ar-diagram-dna'}`} aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
-        <p>{isHeart ? 'Trace the path of blood through the heart.' : 'Identify the complementary bases and the two backbones.'}</p>
-      </div>
+      <img className="ar-textbook" src={isHeart ? '/ar/heart-textbook.png' : '/ar/dna-textbook.png'}
+        width={290} height={240} alt={isHeart ? 'Printed circulatory system diagram' : 'Printed DNA helix diagram'} />
     </div>}
     {scanned && <Suspense fallback={<p className="ar-loading">Loading the study layer…</p>}>
       <Scene src={asset.src} textbook={isHeart ? 'heart' : 'dna'} pageAngle={pageAngle} spin />
@@ -448,7 +445,7 @@ export function CommercialWebARPage() {
           </div>
           <button type="button" aria-pressed={ruler} onClick={() => setRuler(!ruler)}>Dimension ruler</button>
         </div>
-        <EmbedPreview key={asset.src} src={asset.src} variant={productFinishes[finish]} />
+        <EmbedPreview src={asset.src} variant={productFinishes[finish]} />
       </> : <>
         <Suspense fallback={<p className="ar-loading">Loading the WebGL studio…</p>}>
           {face ? <FaceTryOn preset={preset} onClose={() => setFace(false)} /> : <Scene preset={preset} cameraView={view} />}
